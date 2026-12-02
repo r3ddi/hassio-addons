@@ -1,0 +1,37 @@
+{
+  "name": "Noah-MQTT (PV1/PV2)",
+  "description": "Fork of Noah-MQTT with per-MPPT PV1/PV2 voltage and current. Integrating Growatt Noah 2000 home batteries with Home Assistant via MQTT, enabling real-time monitoring and control of your energy storage system. YOU MUST HAVE AN MQTT BROKER (e.g. Mosquitto add-on) INSTALLED AND THE MQTT INTEGRATION ENABLED FOR THIS ADD-ON TO WORK",
+  "version": "0.0.29-pv.1",
+  "url": "https://github.com/r3ddi/noah-mqtt",
+  "slug": "noah_mqtt",
+  "init": false,
+  "boot": "auto",
+  "startup": "application",
+  "services": [
+    "mqtt:need"
+  ],
+  "arch": [
+    "aarch64",
+    "amd64",
+    "armv7"
+  ],
+  "options": {
+    "log_level": "INFO",
+    "polling_interval": 30,
+    "mqtt": {},
+    "growatt_api_mode": "web+app"
+  },
+  "schema": {
+    "log_level": "list(DEBUG|INFO|WARN|ERROR)",
+    "polling_interval": "int",
+    "growatt_api_mode": "list(web+app|web|app)",
+    "growatt_username": "str",
+    "growatt_password": "password",
+    "mqtt": {
+      "host": "str?",
+      "port": "int?",
+      "username": "str?",
+      "password": "str?"
+    }
+  }
+}
